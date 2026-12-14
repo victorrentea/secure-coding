@@ -81,12 +81,12 @@
         <dependency>
             <groupId>commons-io</groupId>
             <artifactId>commons-io</artifactId>
-            <version>2.7</version>
+            <version>2.22.0</version>
         </dependency>
         <dependency>
             <groupId>org.apache.tika</groupId>
             <artifactId>tika-core</artifactId>
-            <version>2.9.2</version>
+            <version>3.4.0</version>
         </dependency>
         <dependency>
             <groupId>org.projectlombok</groupId>
@@ -95,7 +95,7 @@
         <dependency>
             <groupId>com.googlecode.owasp-java-html-sanitizer</groupId>
             <artifactId>owasp-java-html-sanitizer</artifactId>
-            <version>20200713.1</version>
+            <version>20261110.1</version>
         </dependency>
         <dependency>
             <groupId>org.springframework.cloud</groupId>
@@ -104,7 +104,7 @@
         <dependency>
             <groupId>org.springdoc</groupId>
             <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
-            <version>2.8.14</version>
+            <version>2.8.17</version>
         </dependency>
         <!-- Spring Security -->
         <dependency>
@@ -156,7 +156,7 @@
             <!-- manually parse/build JWT tokens -->
             <groupId>com.auth0</groupId>
             <artifactId>java-jwt</artifactId>
-            <version>4.3.0</version>
+            <version>4.6.2</version>
         </dependency>
         <dependency>
             <!-- For distributed tracing of requests (printed after log level) -->
@@ -189,13 +189,13 @@
         <dependency>
             <groupId>org.mapstruct</groupId>
             <artifactId>mapstruct</artifactId>
-            <version>1.5.1.Final</version>
+            <version>1.6.3</version>
         </dependency>
         <dependency>
             <!-- generate mapstruct code -->
             <groupId>org.mapstruct</groupId>
             <artifactId>mapstruct-processor</artifactId>
-            <version>1.5.1.Final</version>
+            <version>1.6.3</version>
         </dependency>
 
         <!-- messages -->
@@ -232,7 +232,7 @@
             <dependency>
                 <groupId>org.keycloak.bom</groupId>
                 <artifactId>keycloak-adapter-bom</artifactId>
-                <version>21.1.2</version>
+                <version>25.0.6</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
