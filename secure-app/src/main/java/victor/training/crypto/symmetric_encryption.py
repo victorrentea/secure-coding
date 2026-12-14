@@ -44,7 +44,7 @@ def test_symmetric_encryption() -> None:
     nonce = generate_iv()
     print_byte_array("nonce", nonce)
 
-    input = "sensitive data".encode()
+    input = "role=user;ssn=123-45-6789".encode()
     print_text("input", input)
 
     # === encrypt using key + nonce  (PKCS5Padding in Java = PKCS7 with 128-bit blocks)
@@ -59,11 +59,13 @@ def test_symmetric_encryption() -> None:
     print(f"in transit: {base64.b64encode(in_transit).decode()}  = nonce ({len(nonce)} bytes) + encrypted data ({len(encrypted_output)} bytes)")
     print()
 
-    # === man-in-the-middle: knowing (guessing) the plaintext, flips bits in the nonce -> CBC has NO integrity check
-    original, forged = b"sensitive data", b"pay Victor 1M$"  # same length
+    # === man-in-the-middle (ISP, rogue wifi...): sees ONLY what is in transit. No key, no plaintext.
+    # He only knows the message FORMAT: every message starts with "role=user". He flips bits in the nonce
+    # so that the receiver reads "role=root". CBC has NO integrity check -> nobody notices.
+    known_prefix, wanted_prefix = b"role=user", b"role=root"  # same length; the ssn stays unknown to him
     tampered = bytearray(in_transit)
-    for i in range(len(original)):
-        tampered[i] ^= original[i] ^ forged[i]  # 1st block plaintext = decrypt(block) XOR nonce
+    for i in range(len(known_prefix)):
+        tampered[i] ^= known_prefix[i] ^ wanted_prefix[i]  # 1st block plaintext = decrypt(block) XOR nonce
     tampered = bytes(tampered)
     print(f"tampered:   {base64.b64encode(tampered).decode()}  <- man-in-the-middle changed only the nonce")
     print()
