@@ -59,16 +59,16 @@ def test_symmetric_encryption() -> None:
     print(f"in transit: {base64.b64encode(in_transit).decode()}  = nonce ({len(nonce)} bytes) + encrypted data ({len(encrypted_output)} bytes)")
     print()
 
-    # === man-in-the-middle (ISP, rogue wifi...): sees ONLY what is in transit. No key, no plaintext.
-    # He only knows the message FORMAT: every message starts with "role=user". He flips bits in the nonce
-    # so that the receiver reads "role=root". CBC has NO integrity check -> nobody notices.
-    known_prefix, wanted_prefix = b"role=user", b"role=root"  # same length; the ssn stays unknown to him
+    # === man-in-the-middle (ISP, rogue wifi...): sees ONLY what is in transit. No key, no plaintext, nothing else.
+    # Blindly, he flips ONE bit in the nonce -> the same bit flips in the decrypted text.
+    # CBC has NO integrity check -> the receiver decrypts a different message and nobody notices.
     tampered = bytearray(in_transit)
-    for i in range(len(known_prefix)):
-        tampered[i] ^= known_prefix[i] ^ wanted_prefix[i]  # 1st block plaintext = decrypt(block) XOR nonce
+    tampered[5] ^= 0b00000001
     tampered = bytes(tampered)
-    print(f"tampered:   {base64.b64encode(tampered).decode()}  <- man-in-the-middle changed only the nonce")
+    print(f"tampered:   {base64.b64encode(tampered).decode()}  <- man-in-the-middle flipped 1 bit in the nonce, blindly")
     print()
+    # (worse: if he can GUESS a part of the text, eg a fixed prefix "role=user", he can turn it into "role=root":
+    #  tampered[i] ^= guessed[i] ^ wanted[i])
 
     # === the receiver splits what arrived back into nonce + encrypted data
     received_nonce, received_encrypted = tampered[:16], tampered[16:]
