@@ -29,7 +29,7 @@ Complex exercises unfold in **waves**, each building on the previous fix:
 - Third is **counterintuitive** (doesn't go through the server at all)
 
 ## Branch Strategy
-- Everything lives on **`master`** — no separate solutions branch.
+- Everything lives on **`main`** — no separate solutions branch.
 - Vulnerable code is **active** in the method. The solution lives as a commented `// ✅` block **after** the method.
 - During the workshop the trainer drags the commented solution line(s) into the method body and uncomments them live.
 - Work through vulnerabilities one by one; commit per exercise.
@@ -63,7 +63,7 @@ Rules:
 
 ## Testing Strategy
 - Each vulnerability exercise has a corresponding **integration test**.
-- On `master`: tests are **`@Disabled("TODO Wave N: fix the ...")`**.
+- On `main`: tests are **`@Disabled("TODO Wave N: fix the ...")`**.
 - Once the `// ✅` solution is applied, the `@Disabled` annotation is removed and the test passes green.
 - Tests prove the fix works by:
   - Sending malicious input (attack payload)
@@ -155,7 +155,7 @@ Rules:
 5. **Don't change code without discussing the plan first** — each exercise is planned in dialogue, not unilaterally.
 
 ## Key Decisions
-- Solutions live on `master`, inline as a commented `// ✅` block after the method — no separate branch (see the convention above)
+- Solutions live on `main`, inline as a commented `// ✅` block after the method — no separate branch (see the convention above)
 - Exercise ordering follows the TRAINING-PLAN.md progression
 - Frontend HTML pages exist for vulnerability exercises (in `static/vulnerability/`)
 - The attacker app (secure-app-attacker, port 8081/9999) demonstrates CSRF/CORS attacks
