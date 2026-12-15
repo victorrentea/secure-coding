@@ -8,6 +8,7 @@ import java.io.InputStream;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.Base64;
+import java.util.Random;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -15,6 +16,7 @@ public class Hashing {
 
   @Test
   public void hashingIntroDemo() throws NoSuchAlgorithmException {
+//    new Random(1L).ne
     System.out.println("1) one way only: cannot infer the original message from the hash");
     hashText("The quick brown fox jumped over the lazy dog.");
 
