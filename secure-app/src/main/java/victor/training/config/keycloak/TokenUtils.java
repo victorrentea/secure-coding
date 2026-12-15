@@ -1,7 +1,6 @@
 package victor.training.config.keycloak;
 
 import lombok.extern.slf4j.Slf4j;
-import org.checkerframework.checker.regex.qual.Regex;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContext;
 import org.springframework.security.core.context.SecurityContextHolder;
