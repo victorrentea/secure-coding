@@ -8,6 +8,8 @@ services:
     volumes:
       - .:/etc/prometheus
     container_name: prometheus
+    environment:
+      DB_PASSWD: prapadjadasdh728ryt387r623
 
   grafana:
     image: grafana/grafana:latest
