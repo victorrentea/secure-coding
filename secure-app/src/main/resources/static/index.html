@@ -350,7 +350,9 @@
 
     function showDescription(id) {
         document.getElementById("showRichDescription").innerHTML =
+            // markdown_to_html(...description, {renderInlineHtml:false})
             trainingsData.find(t => t.id === id).description;
+
     }
 
 

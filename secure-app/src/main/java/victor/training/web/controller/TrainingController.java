@@ -28,27 +28,39 @@ public class TrainingController {
 
   @GetMapping
   public List<TrainingDto> getAll() {
-    return trainingService.getAllTrainings();
+    List<TrainingDto> dtos = trainingService.getAllTrainings();
+    for (TrainingDto dto : dtos) {
+      dto.description = Sanitizers.BLOCKS.and(Sanitizers.FORMATTING).sanitize(dto.description);
+    }
+    return dtos;
   }
 
   @PostMapping("search")
   public List<TrainingDto> search(@RequestBody TrainingSearchCriteria criteria) {
-    return trainingService.search(criteria);
+    List<TrainingDto> dtos = trainingService.search(criteria);
+    for (TrainingDto dto : dtos) {
+      dto.description = Sanitizers.BLOCKS.and(Sanitizers.FORMATTING).sanitize(dto.description);
+    }
+    return dtos;
   }
 
   @GetMapping("{id}")
   public TrainingDto get(@PathVariable long id) {
-    return trainingService.getTrainingById(id);
+    TrainingDto dto = trainingService.getTrainingById(id);
+    dto.description = Sanitizers.BLOCKS.and(Sanitizers.FORMATTING).sanitize(dto.description);
+    return dto;
   }
 
   @PostMapping
   public void create(@RequestBody @Valid TrainingDto dto) {
+    dto.description = Sanitizers.BLOCKS.and(Sanitizers.FORMATTING).sanitize(dto.description);
     trainingService.createTraining(dto);
   }
 
   @PutMapping("{trainingId}")
   public void update(@PathVariable Long trainingId, @RequestBody @Valid TrainingDto dto) {
     dto.id = trainingId;
+    dto.description = Sanitizers.BLOCKS.and(Sanitizers.FORMATTING).sanitize(dto.description);
     trainingService.updateTraining(dto);
   }
 
